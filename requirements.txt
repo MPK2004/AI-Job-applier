@@ -1,0 +1,29 @@
+# =============================================================================
+# Phase 1: Foundation Dependencies
+# =============================================================================
+
+# --- HTTP & Scraping ---
+httpx>=0.27.0
+beautifulsoup4>=4.12.0
+
+# --- Database ---
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# --- Scheduling ---
+apscheduler>=3.10.0
+
+# --- Telegram Notifications ---
+python-telegram-bot>=21.0
+
+# --- Configuration ---
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# --- Google Search (backup discovery) ---
+googlesearch-python>=1.2.0
+
+# --- Utilities ---
+pydantic>=2.0.0
+pydantic-settings>=2.0.0

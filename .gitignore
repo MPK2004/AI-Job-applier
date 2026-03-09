@@ -1,0 +1,25 @@
+# Environment
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Storage (generated files)
+storage/resumes/*
+storage/cover_letters/*
+!storage/resumes/.gitkeep
+!storage/cover_letters/.gitkeep
+
+# Docker
+postgres_data/
+
+# OS
+.DS_Store
+Thumbs.db
+devlog.txt

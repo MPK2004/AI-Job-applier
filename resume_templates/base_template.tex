@@ -1,0 +1,162 @@
+%-------------------------
+% Resume - Software Engineering Focus
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+
+% Balanced margins
+\addtolength{\oddsidemargin}{-0.45in}
+\addtolength{\textwidth}{0.9in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.2in}
+
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlist[itemize]{leftmargin=*, itemsep=1pt, topsep=1pt}
+
+\titleformat{\section}
+{\scshape\raggedright\large}
+{}{0em}{}[\vspace{-2pt}\titlerule\vspace{-4pt}]
+
+\newcommand{\resumeSubheading}[2]{
+  \vspace{-2pt}\item
+  \textbf{#1} \hfill #2
+  \vspace{-4pt}
+}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Mahesh P K} & \href{mailto:maheshpk1098@gmail.com}{maheshpk1098@gmail.com} \\
+  Bangalore, India & +91-8762525638 \\
+  \href{https://linkedin.com/in/maheshpk1098}{linkedin.com/in/maheshpk1098} |
+  \href{https://github.com/MPK2004}{github.com/MPK2004}
+\end{tabular*}
+
+%-----------SUMMARY-----------
+\section{Summary}
+
+Software Engineering student experienced in building production-ready \textbf{backend systems} using \textbf{Python}, \textbf{FastAPI}, and \textbf{containerized architectures}. Developed scalable \textbf{REST APIs}, \textbf{asynchronous processing pipelines}, and \textbf{distributed systems} using \textbf{Redis}, \textbf{RabbitMQ}, \textbf{PostgreSQL}, and \textbf{Docker}. Interested in \textbf{backend engineering}, \textbf{cloud-native systems}, and \textbf{open-source technologies}.
+
+\vspace{-8pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+
+\begin{itemize}[leftmargin=*]
+\resumeSubheading{Visveswaraya Technological University}{2022--2026}
+
+{\small B.E. Artificial Intelligence \& Machine Learning \hfill CGPA: \textbf{7.9}}
+\end{itemize}
+
+\vspace{-8pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+
+\begin{itemize}[leftmargin=*]
+
+\resumeSubheading
+{Data Science Intern -- Hackathon Evaluation Automation}{}
+
+\begin{itemize}
+
+\item Built an automated regression-based scoring system evaluating \textbf{2K--3K submissions} per event.
+
+\item Improved model prediction accuracy by \textbf{70\%} through feature engineering and hyperparameter tuning.
+
+\item Automated evaluation pipeline reducing manual review effort and improving scoring consistency.
+
+\end{itemize}
+
+\end{itemize}
+
+\vspace{-8pt}
+
+%-----------PROJECTS-----------
+\section{Projects}
+
+\begin{itemize}[leftmargin=*]
+
+\resumeSubheading
+{Thought-Processor: Production RAG Backend | \href{https://github.com/MPK2004}{Code}}{}
+
+{\small\textit{FastAPI, LangChain, Redis, Qdrant, PostgreSQL, Docker, GitHub Actions}}
+
+\vspace{-4pt}
+
+\begin{itemize}
+
+\item Built a containerized backend system enabling conversational querying of technical documents using FastAPI and vector search.
+
+\item Designed an asynchronous ingestion pipeline \textbf{(OCR $\rightarrow$ chunking $\rightarrow$ embeddings $\rightarrow$ indexing)} using Redis background workers.
+
+\item Implemented scalable vector search using Qdrant and integrated LLM APIs for response generation.
+
+\item Deployed distributed services on DigitalOcean using Docker Compose and reverse proxy configuration.
+
+\end{itemize}
+
+\resumeSubheading
+{Scalable Task Processing Backend | \href{https://github.com/MPK2004}{Code}}{}
+
+{\small\textit{FastAPI, RabbitMQ, Redis, PostgreSQL, Docker}}
+
+\vspace{-4pt}
+
+\begin{itemize}
+
+
+\item Designed an \textbf{asynchronous task processing system} using \textbf{RabbitMQ message queues} and worker services.
+
+\item Built \textbf{REST APIs with FastAPI} to submit and monitor background tasks.
+
+\item Implemented a \textbf{Redis caching layer} to reduce database load during status polling.
+
+\item Containerized the full system using \textbf{Docker Compose}, enabling \textbf{horizontal scaling of worker services}.
+
+\end{itemize}
+
+\resumeSubheading
+{Analytical Data Warehouse with Query Optimization | \href{https://github.com/MPK2004/Mini-Data-Warehouse-Query-Optimization-System}{Code}}{}
+
+{\small\textit{PostgreSQL, Python, Pandas}}
+
+\vspace{-4pt}
+
+\begin{itemize}
+
+\item Designed a star schema data warehouse with fact and dimension tables.
+
+\item Built a Python ETL pipeline generating and loading \textbf{300K+ transactional records}.
+
+\item Achieved \textbf{~10x query performance improvement} through indexing and query optimization.
+
+\end{itemize}
+
+\end{itemize}
+
+\vspace{-8pt}
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+
+\textbf{Languages:} Python, SQL, JavaScript \\
+\textbf{Backend Development:} FastAPI, REST APIs, API Design \\
+\textbf{Databases:} PostgreSQL, Redis, Qdrant \\
+\textbf{Distributed Systems:} Message Queues, Asynchronous Processing, Vector Search \\
+\textbf{DevOps \& Infrastructure:} Docker, Git, GitHub Actions, Linux \\
+\textbf{AI \& Data:} Retrieval-Augmented Generation (RAG), LLM APIs, Data Pipelines
+
+\end{document}

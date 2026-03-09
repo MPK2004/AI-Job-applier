@@ -1,0 +1,20 @@
+# SmartRecruiters Companies
+# One company identifier per line. Lines starting with # are comments.
+# Find company IDs by visiting their SmartRecruiters careers page:
+#   https://jobs.smartrecruiters.com/{companyId}/
+#
+# Add more companies as you discover them.
+
+BOSCH
+Visa
+McDonalds
+Adidas
+Accenture
+Capgemini
+Infosys
+TCS
+Wipro
+Deloitte
+PwC
+EY
+KPMG

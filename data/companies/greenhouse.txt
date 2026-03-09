@@ -1,0 +1,68 @@
+# Greenhouse Companies
+# One company slug per line. Lines starting with # are comments.
+# Find company slugs by visiting their careers page URL:
+#   https://boards.greenhouse.io/{slug}/
+#
+# Add more companies as you discover them.
+
+# --- Big Tech ---
+netflix
+spotify
+airbnb
+stripe
+figma
+notion
+discord
+snap
+pinterest
+twitch
+dropbox
+square
+doordash
+instacart
+lyft
+coinbase
+robinhood
+databricks
+datadog
+cloudflare
+mongodb
+
+# --- AI / ML Companies ---
+openai
+anthropic
+deepmind
+cohere
+huggingface
+midjourney
+scale
+anyscale
+together
+weights-and-biases
+labelbox
+runway
+
+# --- Enterprise Tech ---
+hashicorp
+elastic
+confluent
+gitlab
+cockroachlabs
+planetscale
+vercel
+supabase
+grafana
+snyk
+sentry
+
+# --- Startups ---
+replit
+linear
+dbt-labs
+airbyte
+modal
+prefect
+temporal
+clickhouse
+neon
+turso

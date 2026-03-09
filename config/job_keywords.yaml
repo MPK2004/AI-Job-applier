@@ -1,0 +1,92 @@
+# =============================================================================
+# Job Keywords Configuration
+# =============================================================================
+# This file controls which jobs the scrapers look for and which to ignore.
+# Modify these lists to match YOUR job search preferences.
+# =============================================================================
+
+# --- Target Roles ---
+# Job titles to search for (case-insensitive matching)
+roles:
+  - machine learning engineer
+  - ml engineer
+  - data scientist
+  - ai engineer
+  - artificial intelligence engineer
+  - backend engineer
+  - backend developer
+  - software engineer
+  - python developer
+  - data engineer
+  - data analyst
+  - deep learning engineer
+  - nlp engineer
+  - computer vision engineer
+  - research engineer
+
+# --- Required Skills ---
+# At least some of these should appear in the job description
+required_skills:
+  - python
+  - machine learning
+  - sql
+  - fastapi
+  - docker
+  - postgresql
+  - rest api
+  - deep learning
+  - nlp
+  - computer vision
+  - pytorch
+  - tensorflow
+  - langchain
+  - rag
+  - llm
+
+# --- Preferred Skills (bonus points in scoring) ---
+preferred_skills:
+  - redis
+  - rabbitmq
+  - kubernetes
+  - aws
+  - gcp
+  - azure
+  - git
+  - linux
+  - pandas
+  - numpy
+
+# --- Excluded Keywords ---
+# Jobs containing these keywords are automatically rejected
+excluded_keywords:
+  - 10+ years
+  - 15+ years
+  - senior director
+  - vice president
+  - security clearance
+  - ts/sci
+  - principal engineer
+  - staff engineer
+  - distinguished engineer
+
+# --- Location Preferences ---
+# Leave empty to accept all locations
+# Use "remote" to prioritize remote jobs
+preferred_locations:
+  - remote
+  - bangalore
+  - india
+  - hybrid
+
+# --- Experience Level ---
+# Acceptable experience levels
+experience_levels:
+  - intern
+  - entry level
+  - junior
+  - associate
+  - mid-level
+  - new grad
+  - 0-2 years
+  - 1-3 years
+  - 2-4 years

@@ -1,0 +1,56 @@
+# Lever Companies
+# One company slug per line. Lines starting with # are comments.
+# Find company slugs by visiting their careers page URL:
+#   https://jobs.lever.co/{slug}/
+#
+# Add more companies as you discover them.
+
+# --- Big Tech / Growth ---
+netflix
+spotify
+figma
+notion
+discord
+snap
+lyft
+coinbase
+robinhood
+databricks
+cloudflare
+
+# --- AI / ML Companies ---
+anthropic
+openai
+scale
+anyscale
+together-ai
+labelbox
+runway
+replicate
+stability-ai
+adept-ai
+
+# --- Dev Tools / Infrastructure ---
+vercel
+supabase
+grafana-labs
+snyk
+sentry
+postman
+hasura
+prisma
+planetscale
+fly-io
+railway
+render
+gitpod
+
+# --- Startups ---
+linear
+replit
+dbt-labs
+airbyte
+prefect
+temporal
+cal-com
+resend

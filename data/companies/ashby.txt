@@ -1,0 +1,24 @@
+# Ashby Companies
+# One company slug per line. Lines starting with # are comments.
+# Find company slugs by visiting their careers page URL:
+#   https://jobs.ashbyhq.com/{slug}/
+#
+# Add more companies as you discover them.
+
+notion
+ramp
+brex
+plaid
+retool
+deel
+lattice
+mercury
+vanta
+linear
+loom
+clerk
+resend
+cal
+loops
+novu
+tinybird
