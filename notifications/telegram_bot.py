@@ -61,7 +61,6 @@ class TelegramNotifier:
             await bot.send_message(
                 chat_id=self.chat_id,
                 text=text,
-                parse_mode="Markdown",
             )
             return True
         except Exception as e:
