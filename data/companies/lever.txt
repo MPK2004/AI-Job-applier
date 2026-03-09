@@ -54,3 +54,19 @@ prefect
 temporal
 cal-com
 resend
+
+# --- Indian Tech Companies ---
+razorpay
+browserstack
+postman
+hasura
+clevertap
+leadsquared
+yellowai
+darwinbox
+sprinklr
+moengage
+haptik
+mindtickle
+icertis
+highradius

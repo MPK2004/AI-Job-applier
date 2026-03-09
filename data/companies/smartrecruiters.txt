@@ -18,3 +18,15 @@ Deloitte
 PwC
 EY
 KPMG
+
+# --- Indian Companies ---
+HCLTech
+TechMahindra
+LTIMindtree
+Mphasis
+CognizantIndia
+Persistent
+Zensar
+Birlasoft
+Hexaware
+Coforge
