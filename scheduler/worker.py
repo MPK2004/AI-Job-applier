@@ -2,7 +2,7 @@
 Scheduler Worker — Manages timed execution of scraping and cleanup jobs.
 
 Schedule:
-    - Scraper job: every 10 minutes (discovers and filters jobs)
+    - Scraper job: every 10 minutes (discovers, filters, and scores jobs)
     - Cleanup job: once per day (removes stale jobs > 7 days old)
 """
 
@@ -40,7 +40,7 @@ class Worker:
 
     async def scan_and_process(self):
         """
-        Main job: scrape all sources, filter, save, and notify.
+        Main job: scrape all sources, filter, score, save, and notify.
 
         This runs every SCRAPER_INTERVAL_MINUTES (default: 10 minutes).
         """
@@ -48,7 +48,7 @@ class Worker:
 
         try:
             async with async_session() as session:
-                # Run the full scraping pipeline
+                # Run the full scraping + scoring pipeline
                 new_jobs = await self.scraper_manager.run(session)
 
                 if not new_jobs:
@@ -59,6 +59,10 @@ class Worker:
 
                 # Count jobs by source for summary
                 source_counts = Counter(job.source for job in new_jobs)
+
+                # Score-based stats
+                high_score_jobs = [j for j in new_jobs if (j.score or 0) >= 75]
+                medium_score_jobs = [j for j in new_jobs if 50 <= (j.score or 0) < 75]
 
                 # Send Telegram notification for each new job
                 for job in new_jobs:
@@ -74,17 +78,28 @@ class Worker:
                         else:
                             posted_ago = f"{int(hours / 24)} days ago"
 
+                    # Determine recommendation label from score
+                    score = job.score or 0
+                    if score >= 75:
+                        apply_rec = "yes"
+                    elif score >= 50:
+                        apply_rec = "maybe"
+                    else:
+                        apply_rec = "no"
+
                     await self.notifier.notify_new_job(
                         company=job.company,
                         title=job.title,
                         source=job.source,
                         url=job.url,
                         posted_ago=posted_ago,
+                        score=int(score) if score else None,
+                        apply_recommendation=apply_rec,
                     )
 
                 # Send summary notification
                 await self.notifier.notify_summary(
-                    total_scraped=len(new_jobs),  # approximate
+                    total_scraped=len(new_jobs),
                     new_jobs=len(new_jobs),
                     sources=dict(source_counts),
                 )
