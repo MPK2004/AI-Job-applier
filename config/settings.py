@@ -72,6 +72,20 @@ class Settings(BaseSettings):
         description="Ollama model name for LLM tasks",
     )
 
+    # --- Qdrant Cloud ---
+    qdrant_url: str = Field(
+        default="",
+        description="Qdrant Cloud cluster URL",
+    )
+    qdrant_api_key: str = Field(
+        default="",
+        description="Qdrant Cloud API key",
+    )
+    qdrant_collection: str = Field(
+        default="job-auto",
+        description="Qdrant collection name for job embeddings",
+    )
+
     # --- Logging ---
     log_level: str = Field(
         default="INFO",
