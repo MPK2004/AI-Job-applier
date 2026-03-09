@@ -9,7 +9,7 @@ Sends structured messages to the user's Telegram chat for:
 """
 
 import asyncio
-from typing import Optional
+from typing import List, Optional
 
 from config.settings import settings
 from utils.logger import get_logger
@@ -75,6 +75,10 @@ class TelegramNotifier:
         source: str,
         url: str,
         posted_ago: Optional[str] = None,
+        score: Optional[int] = None,
+        matched_skills: Optional[List[str]] = None,
+        missing_skills: Optional[List[str]] = None,
+        apply_recommendation: Optional[str] = None,
     ) -> bool:
         """Send a notification for a newly discovered job."""
         lines = [
@@ -86,6 +90,19 @@ class TelegramNotifier:
         ]
         if posted_ago:
             lines.append(f"Posted: {posted_ago}")
+        if score is not None:
+            lines.append(f"Score: {score}/100")
+        if apply_recommendation:
+            rec_label = {
+                "yes": "STRONG MATCH",
+                "maybe": "PARTIAL MATCH",
+                "no": "WEAK MATCH",
+            }.get(apply_recommendation, apply_recommendation.upper())
+            lines.append(f"Recommendation: {rec_label}")
+        if matched_skills:
+            lines.append(f"Matched skills: {', '.join(matched_skills[:8])}")
+        if missing_skills:
+            lines.append(f"Missing skills: {', '.join(missing_skills[:5])}")
         lines.extend(["", f"Link: {url}"])
 
         return await self.send_message("\n".join(lines))
