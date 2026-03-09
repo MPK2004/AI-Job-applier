@@ -7,6 +7,7 @@ Responsibilities:
     - Apply keyword filtering
     - Apply freshness filtering
     - Save new jobs to database
+    - Score jobs using AI compatibility engine (Phase 2)
 """
 
 import asyncio
@@ -25,6 +26,8 @@ from scrapers.ashby_scraper import AshbyScraper
 from scrapers.smartrecruiters_scraper import SmartRecruitersScraper
 from scrapers.google_jobs_scraper import GoogleJobsScraper
 from database.models import Job
+from ai.compatibility_scorer import CompatibilityScorer
+from rag.embeddings import EmbeddingEngine
 from config.settings import settings
 from utils.logger import get_logger
 
@@ -51,6 +54,15 @@ class ScraperManager:
             GoogleJobsScraper(),
         ]
         self._keywords_config = self._load_keywords()
+        self._scorer = None  # Lazy-loaded compatibility scorer
+
+    def _get_scorer(self) -> CompatibilityScorer:
+        """Lazy-load the compatibility scorer (loads ML model on first use)."""
+        if self._scorer is None:
+            logger.info("Initializing AI compatibility scorer...")
+            self._scorer = CompatibilityScorer()
+            logger.info("Compatibility scorer ready")
+        return self._scorer
 
     def _load_keywords(self) -> dict:
         """Load keyword configuration from YAML file."""
@@ -168,6 +180,54 @@ class ScraperManager:
 
         return new_jobs
 
+    async def _score_jobs(
+        self, session: AsyncSession, jobs: List[Job], raw_jobs: List[RawJob]
+    ) -> List[Job]:
+        """
+        Score each job using the AI compatibility engine.
+
+        Updates the Job.score field in the database.
+        """
+        scorer = self._get_scorer()
+        embedding_engine = EmbeddingEngine()
+
+        # Build a lookup from URL to RawJob for descriptions
+        raw_lookup = {rj.url.rstrip('/').lower(): rj for rj in raw_jobs}
+
+        scored_count = 0
+        for job in jobs:
+            try:
+                raw = raw_lookup.get(job.url.rstrip('/').lower())
+                description = raw.description if raw else (job.description or "")
+                location = raw.location if raw else ""
+
+                result = scorer.score_job(
+                    title=job.title,
+                    company=job.company,
+                    description=description,
+                    location=location,
+                )
+
+                job.score = result.score
+
+                # Store the embedding for future resume reuse (Phase 3)
+                if description:
+                    job_text = f"{job.title} at {job.company}. {description[:2000]}"
+                    emb = embedding_engine.embed_text(job_text)
+                    job.embedding = EmbeddingEngine.serialize_embedding(emb)
+
+                scored_count += 1
+
+            except Exception as e:
+                logger.warning("Failed to score job %s at %s: %s", job.title, job.company, e)
+                job.score = 0.0
+
+        if scored_count > 0:
+            await session.commit()
+            logger.info("Scored %d/%d jobs", scored_count, len(jobs))
+
+        return jobs
+
     async def run(self, session: AsyncSession) -> List[Job]:
         """
         Run the full scraping pipeline:
@@ -176,9 +236,10 @@ class ScraperManager:
             3. Filter by keywords
             4. Filter by freshness
             5. Save new jobs to database
+            6. Score jobs with AI compatibility engine
 
         Returns:
-            List of newly saved Job objects.
+            List of newly saved Job objects (with scores).
         """
         logger.info("--- Scraper Manager: Starting run ---")
 
@@ -228,6 +289,19 @@ class ScraperManager:
         # Step 5: Save to database (skip existing URLs)
         existing_urls = await self._get_existing_urls(session)
         new_jobs = await self._save_jobs(session, fresh_jobs, existing_urls)
+
+        # Step 6: Score jobs with AI compatibility engine
+        if new_jobs:
+            try:
+                new_jobs = await self._score_jobs(session, new_jobs, fresh_jobs)
+                high_score = [j for j in new_jobs if (j.score or 0) >= 75]
+                logger.info(
+                    "Scoring complete: %d total, %d high-score (75+)",
+                    len(new_jobs),
+                    len(high_score),
+                )
+            except Exception as e:
+                logger.error("AI scoring failed (jobs saved without scores): %s", e)
 
         logger.info(
             "--- Scraper Manager: Complete. %d new jobs saved ---", len(new_jobs)
