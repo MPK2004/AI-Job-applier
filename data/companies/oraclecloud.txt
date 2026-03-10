@@ -1,0 +1,41 @@
+# Oracle Cloud HCM Companies
+# Format: domain|region|siteName|displayName
+# Lines starting with # are comments.
+#
+# Oracle Cloud career pages follow:
+#   https://{domain}.fa.{region}.oraclecloud.com/hcmUI/CandidateExperience/en/sites/{siteName}/
+#
+# Common regions: us2, us6, em2, em3, ap1, ap2
+
+# --- Global Tech ---
+oracle|us2|JobsatOracle|Oracle
+nvidia|us2|NVIDIACareers|NVIDIA
+cisco|us2|CiscoCareers|Cisco
+dell|us2|DellCareers|Dell
+intel|us2|IntelCareers|Intel
+qualcomm|us2|QualcommCareers|Qualcomm
+vmware|us2|VMwareCareers|VMware
+salesforce|us2|SalesforceCareers|Salesforce
+
+# --- Indian IT / Services ---
+infosys|ap1|InfyJobs|Infosys
+wipro|ap1|WiproCareers|Wipro
+tcs|ap1|TCSJobs|TCS
+hcl|ap1|HCLCareers|HCL
+techmahindra|ap1|TechMCareers|TechMahindra
+ltimindtree|ap1|LTICareers|LTIMindtree
+
+# --- Consulting / Finance ---
+deloitte|us2|DeloitteCareers|Deloitte
+ey|em2|EYCareers|EY
+kpmg|us2|KPMGCareers|KPMG
+barclays|em2|BarclaysCareers|Barclays
+hsbc|em2|HSBCCareers|HSBC
+standardchartered|ap1|SCBCareers|StandardChartered
+
+# --- Manufacturing / Conglomerate ---
+siemens|em2|SiemensCareers|Siemens
+bosch|em2|BoschCareers|Bosch
+abb|em2|ABBCareers|ABB
+ge|us2|GECareers|GE
+honeywell|us2|HoneywellCareers|Honeywell
