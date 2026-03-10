@@ -31,9 +31,6 @@ TEMPLATE_DIR = Path(__file__).parent.parent / "resume_templates"
 STORAGE_DIR = Path(__file__).parent.parent / "storage" / "resumes"
 BASE_TEMPLATE = TEMPLATE_DIR / "base_template.tex"
 
-# Qdrant collection for resume embeddings (for reuse)
-RESUME_COLLECTION = "resume_embeddings"
-
 
 class ResumeGenerator:
     """
@@ -52,9 +49,9 @@ class ResumeGenerator:
         STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 
     def _get_reuse_store(self) -> VectorStore:
-        """Lazy-load the resume reuse vector store."""
+        """Lazy-load the resume reuse vector store (uses same collection as jobs)."""
         if self._reuse_store is None:
-            self._reuse_store = VectorStore(collection_name=RESUME_COLLECTION)
+            self._reuse_store = VectorStore()
         return self._reuse_store
 
     def _generate_filename(self, company: str, title: str) -> str:
@@ -82,7 +79,9 @@ class ResumeGenerator:
 
             job_text = f"{job_title}. {job_description[:1000]}"
             query_emb = self._embedding_engine.embed_text(job_text)
-            results = store.search(query_emb, top_k=1)
+            results = store.search_by_field(
+                query_emb, field="type", value="resume", top_k=1
+            )
 
             if results and results[0][1] >= threshold:
                 existing_path = results[0][0].get("resume_path")
@@ -294,7 +293,7 @@ class ResumeGenerator:
             store = self._get_reuse_store()
             store.add(
                 emb.reshape(1, -1),
-                [{"resume_path": str(tex_path), "company": company, "title": title}],
+                [{"type": "resume", "resume_path": str(tex_path), "company": company, "title": title}],
             )
         except Exception as e:
             logger.warning("Failed to store resume embedding for reuse: %s", e)

@@ -24,6 +24,7 @@ from scrapers.greenhouse_scraper import GreenhouseScraper
 from scrapers.lever_scraper import LeverScraper
 from scrapers.ashby_scraper import AshbyScraper
 from scrapers.smartrecruiters_scraper import SmartRecruitersScraper
+from scrapers.oraclecloud_scraper import OracleCloudScraper
 from scrapers.google_jobs_scraper import GoogleJobsScraper
 from database.models import Job
 from ai.compatibility_scorer import CompatibilityScorer
@@ -51,6 +52,7 @@ class ScraperManager:
             LeverScraper(),
             AshbyScraper(),
             SmartRecruitersScraper(),
+            OracleCloudScraper(),
             GoogleJobsScraper(),
         ]
         self._keywords_config = self._load_keywords()
@@ -89,8 +91,8 @@ class ScraperManager:
             - Title matches any target role (fuzzy), AND
             - Description does NOT contain excluded keywords
         """
-        roles = self._keywords_config.get("roles", [])
-        excluded = self._keywords_config.get("excluded_keywords", [])
+        roles = [r for r in self._keywords_config.get("roles", []) if r]
+        excluded = [e for e in self._keywords_config.get("excluded_keywords", []) if e]
 
         title_lower = job.title.lower()
         desc_lower = (job.description or "").lower()

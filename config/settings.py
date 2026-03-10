@@ -44,7 +44,7 @@ class Settings(BaseSettings):
         description="Maximum age of a job posting to consider (hours)",
     )
     min_compatibility_score: int = Field(
-        default=60,
+        default=25,
         description="Minimum AI compatibility score to auto-apply",
     )
 

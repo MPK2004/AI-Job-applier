@@ -27,6 +27,13 @@ databricks
 datadog
 cloudflare
 mongodb
+palantir
+uber
+meta
+twitter
+apple
+amazonrobotics
+nvidia
 
 # --- AI / ML Companies ---
 openai
@@ -41,6 +48,15 @@ together
 weights-and-biases
 labelbox
 runway
+perplexity-ai
+mistral
+inflection-ai
+character-ai
+jasper
+writer
+synthesia
+ada
+abacus-ai
 
 # --- Enterprise Tech ---
 hashicorp
@@ -54,10 +70,49 @@ supabase
 grafana
 snyk
 sentry
+pagerduty
+newrelic
+twilio
+sendgrid
+okta
+auth0
+launchdarkly
+harness
+circleci
 
-# --- Startups ---
-replit
-linear
+# --- Fintech ---
+plaid
+brex
+ramp
+mercury
+chime
+affirm
+klarna
+marqeta
+sardine
+unit
+column
+alloy
+persona
+
+# --- SaaS / Productivity ---
+airtable
+asana
+clickup
+canva
+miro
+loom
+calendly
+zapier
+webflow
+retool
+amplitude
+mixpanel
+segment
+contentful
+sanity
+
+# --- Dev Tools / Data ---
 dbt-labs
 airbyte
 modal
@@ -66,6 +121,22 @@ temporal
 clickhouse
 neon
 turso
+motherduck
+fivetran
+hex
+observable
+dagster
+mage-ai
+
+# --- Cybersecurity ---
+crowdstrike
+paloaltonetworks
+sentinelone
+zscaler
+wiz
+lacework
+orca-security
+aqua-security
 
 # --- Indian Tech Companies ---
 razorpay
@@ -98,3 +169,34 @@ druva
 freshworks
 zoho
 chargebee
+clevertap
+yellowai
+darwinbox
+leadsquared
+sprinklr
+moengage
+mindtickle
+apna
+sharechat
+dailyhunt
+byjus
+paytm
+myntra
+dunzo
+rapido
+udaan
+
+# --- Healthcare / Biotech ---
+tempus
+flatiron-health
+color
+veracyte
+nuvation-bio
+
+# --- Robotics / Hardware ---
+zipline
+skydio
+anduril
+shield-ai
+relativity-space
+astranis

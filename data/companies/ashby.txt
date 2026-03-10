@@ -5,15 +5,18 @@
 #
 # Add more companies as you discover them.
 
-notion
+# --- Fintech / Finance ---
 ramp
 brex
 plaid
 retool
 deel
-lattice
 mercury
 vanta
+carta
+
+# --- Dev Tools / Infra ---
+notion
 linear
 loom
 clerk
@@ -22,3 +25,72 @@ cal
 loops
 novu
 tinybird
+vercel
+supabase
+railway
+fly
+inngest
+trigger
+depot
+
+# --- AI / ML ---
+anyscale
+together
+mistral
+perplexity
+cohere
+jasper
+writer
+moveworks
+deepgram
+assemblyai
+roboflow
+stability
+
+# --- SaaS ---
+lattice
+gusto
+rippling
+remote
+justworks
+oyster
+papaya-global
+velocity-global
+webflow
+airtable
+clickup
+monday
+
+# --- Indian Tech ---
+razorpay
+browserstack
+postman
+hasura
+freshworks
+chargebee
+clevertap
+moengage
+yellowai
+sprinklr
+darwinbox
+sarvam
+krutrim
+
+# --- Cybersecurity ---
+wiz
+snyk
+lacework
+vanta
+orca
+cyera
+abnormal
+
+# --- Data ---
+fivetran
+census
+hightouch
+rudderstack
+hex
+dagster
+prefect
+mage

@@ -19,6 +19,7 @@ from scrapers.manager import ScraperManager
 from ai.resume_generator import ResumeGenerator
 from ai.cover_letter_generator import CoverLetterGenerator
 from ai.compatibility_scorer import CompatibilityScorer
+from automation.backfill_worker import BackfillWorker
 from notifications.telegram_bot import TelegramNotifier
 from config.settings import settings
 from utils.logger import get_logger
@@ -42,6 +43,7 @@ class Worker:
         self.notifier = TelegramNotifier()
         self.resume_gen = ResumeGenerator()
         self.cover_gen = CoverLetterGenerator()
+        self.backfill = BackfillWorker()
         self._scorer = None
 
     def _get_scorer(self):
@@ -209,17 +211,28 @@ class Worker:
 
     def start(self):
         """Start the scheduler with configured job intervals."""
-        # Scraper job — runs every N minutes
+        # Scraper job -- runs every N minutes
         self.scheduler.add_job(
             self.scan_and_process,
             trigger=IntervalTrigger(minutes=settings.scraper_interval_minutes),
             id="scraper_job",
             name="Job Scraper",
             replace_existing=True,
-            max_instances=1,  # Prevent overlapping runs
+            max_instances=1,
         )
 
-        # Cleanup job — runs once per day
+        # Backfill job -- runs every 3 minutes to process unapplied jobs
+        # Staggered with a 1.5 minute delay so it doesn't overlap with scraper start
+        self.scheduler.add_job(
+            self.backfill.process_batch,
+            trigger=IntervalTrigger(minutes=3),
+            id="backfill_job",
+            name="Backfill Unapplied Jobs",
+            replace_existing=True,
+            max_instances=1,
+        )
+
+        # Cleanup job -- runs once per day
         self.scheduler.add_job(
             self.cleanup_stale_jobs,
             trigger=IntervalTrigger(hours=settings.cleanup_interval_hours),
@@ -231,7 +244,7 @@ class Worker:
 
         self.scheduler.start()
         logger.info(
-            "Scheduler started: scraper every %d min, cleanup every %d hours",
+            "Scheduler started: scraper every %d min, backfill every 3 min, cleanup every %d hours",
             settings.scraper_interval_minutes,
             settings.cleanup_interval_hours,
         )

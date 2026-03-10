@@ -17,6 +17,10 @@ coinbase
 robinhood
 databricks
 cloudflare
+atlassian
+shopify
+palantir
+samsara
 
 # --- AI / ML Companies ---
 anthropic
@@ -29,6 +33,15 @@ runway
 replicate
 stability-ai
 adept-ai
+cohere
+jasper-ai
+writesonic
+copy-ai
+moveworks
+inflection
+deepgram
+assemblyai
+roboflow
 
 # --- Dev Tools / Infrastructure ---
 vercel
@@ -44,8 +57,30 @@ fly-io
 railway
 render
 gitpod
+netlify
+fauna
+upstash
+inngest
+trigger-dev
+depot
+buildkite
 
-# --- Startups ---
+# --- Fintech ---
+plaid
+ramp
+brex
+mercury
+chime
+affirm
+sardine
+unit
+alloy
+persona
+teller
+stytch
+modern-treasury
+
+# --- SaaS / Productivity ---
 linear
 replit
 dbt-labs
@@ -54,6 +89,18 @@ prefect
 temporal
 cal-com
 resend
+clickup
+notion
+airtable
+loom
+miro
+calendly
+zapier
+webflow
+retool
+amplitude
+mixpanel
+contentful
 
 # --- Indian Tech Companies ---
 razorpay
@@ -70,3 +117,40 @@ haptik
 mindtickle
 icertis
 highradius
+freshworks
+zoho
+chargebee
+wingify
+druva
+innovaccer
+sarvam-ai
+krutrim
+fractal-ai
+mu-sigma
+sigmoid
+tiger-analytics
+latent-view
+quantiphi
+manthan
+
+# --- Cybersecurity ---
+snyk
+lacework
+wiz
+orca-security
+torq
+corelight
+cyera
+abnormal-security
+
+# --- Data / Analytics ---
+fivetran
+hex
+census
+rudderstack
+segment
+whale
+polytomic
+hightouch
+dagster
+mage

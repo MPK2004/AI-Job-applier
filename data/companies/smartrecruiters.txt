@@ -5,21 +5,56 @@
 #
 # Add more companies as you discover them.
 
+# --- Global Enterprises ---
 BOSCH
 Visa
 McDonalds
 Adidas
 Accenture
 Capgemini
-Infosys
-TCS
-Wipro
 Deloitte
 PwC
 EY
 KPMG
+SAP
+Siemens
+ABB
+Schneider-Electric
+Philips
+Unilever
+Nestle
+IKEA
+Spotify
+Uber
+Booking
+Trivago
+Zalando
+DHL
+FedEx
 
-# --- Indian Companies ---
+# --- Tech Companies ---
+Intel
+AMD
+Qualcomm
+VMware
+Cisco
+Dell
+HPE
+Lenovo
+Oracle
+Salesforce
+ServiceNow
+Workday
+Splunk
+Palo-Alto-Networks
+Fortinet
+CrowdStrike
+Elastic
+
+# --- Indian IT Companies ---
+Infosys
+TCS
+Wipro
 HCLTech
 TechMahindra
 LTIMindtree
@@ -30,3 +65,46 @@ Zensar
 Birlasoft
 Hexaware
 Coforge
+Mindtree
+NIIT
+Cyient
+Sonata-Software
+LTTS
+Mastek
+Sasken
+
+# --- Indian Product Companies ---
+Flipkart
+Paytm
+Ola
+Swiggy
+Zomato
+PhonePe
+Razorpay
+CRED
+Meesho
+PolicyBazaar
+Naukri
+MakeMyTrip
+CarDekho
+Cars24
+OYO
+UrbanCompany
+BigBasket
+BlinkIt
+Licious
+Country-Delight
+
+# --- Consulting / Banking ---
+McKinsey
+BCG
+Bain
+GoldmanSachs
+JPMorgan
+MorganStanley
+Barclays
+HSBC
+Deutsche-Bank
+Standard-Chartered
+Citi
+BNP-Paribas

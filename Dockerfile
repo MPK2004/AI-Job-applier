@@ -2,9 +2,13 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install system dependencies
+# Install system dependencies (build tools + LaTeX for PDF resume compilation)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
+    curl \
+    texlive-latex-base \
+    texlive-latex-extra \
+    texlive-fonts-recommended \
     && rm -rf /var/lib/apt/lists/*
 
 # Install CPU-only PyTorch first (avoids downloading ~2GB CUDA version)
@@ -13,6 +17,9 @@ RUN pip install --no-cache-dir torch torchvision --index-url https://download.py
 # Install Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+# Install Playwright chromium with all system dependencies
+RUN playwright install --with-deps chromium
 
 # Copy source code
 COPY . .
